@@ -1,0 +1,14 @@
+# Python scripts: 13 total. 11 run with just sympy + cryptography below;
+# audit_point_count.py additionally needs cypari2, and ecdsa_nonce_p521.py
+# additionally needs fpylll (both optional, see below). rho_bench.c needs gcc.
+sympy>=1.10
+cryptography>=41.0
+
+# Optional — only for audit_point_count.py (point counting via PARI/GP).
+# Without it, that script exits gracefully with code 2 (SKIP).
+# cypari2  # install separately: pip install cypari2 (needs PARI/GP headers)
+
+# Optional — only for ecdsa_nonce_p521.py (LLL reduction for the P-521
+# nonce bias, CVE-2024-31497). Keep it in a dedicated venv; needs a C
+# compiler. Without it the script fails at import (no graceful SKIP).
+# fpylll  # install separately: pip install fpylll cysignals
